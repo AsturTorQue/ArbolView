@@ -255,6 +255,19 @@ impl App {
         if let Some(l) = std::env::var("ARBOLVIEW_LANG").ok().and_then(|v| Lang::from_code(&v)) {
             app.lang = l;
         }
+        // documentation pictures: pick the right-hand view of a --screenshot run
+        if app.screenshot.is_some() {
+            if let Ok(v) = std::env::var("ARBOLVIEW_SHOT_TAB") {
+                app.tab = match v.as_str() {
+                    "types" => Tab::Types,
+                    "largest" => Tab::Largest,
+                    "age" => Tab::Age,
+                    "history" => Tab::Changes,
+                    "disks" => Tab::Disks,
+                    _ => Tab::Map,
+                };
+            }
+        }
         if let Some(th) = std::env::var("ARBOLVIEW_THEME").ok().and_then(|v| Theme::from_code(&v)) {
             app.theme = th;
         }
